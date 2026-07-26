@@ -10,11 +10,6 @@ import (
     {% if t.NeedsToolbelt %}"github.com/delaneyj/toolbelt/db"{% endif %}
 )
 
-type {%s t.SingleName.Pascal %}Model struct {
-    {%- for _,f := range t.Fields -%}
-        {%s f.Name.Pascal %} {% if f.IsNullable %}*{% endif %}{%s f.GoType.Original %} `json:"{%s f.Name.Lower %}"`
-    {%- endfor -%}
-}
 
 
 type Create{%s t.SingleName.Pascal %}Stmt struct {

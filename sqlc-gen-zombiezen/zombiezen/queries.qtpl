@@ -19,6 +19,12 @@ import (
     {%- endif %}
 )
 
+type {%s t.SingleName.Pascal %}Model struct {
+    {%- for _,f := range t.Fields -%}
+        {%s f.Name.Pascal %} {% if f.IsNullable %}*{% endif %}{%s f.GoType.Original %} `json:"{%s f.Name.Lower %}"`
+    {%- endfor -%}
+}
+
 {% if q.HasResponse && !q.ResponseIsSingularField && !q.ResponseHasModel %}
 type {%s q.Name.Pascal %}Res struct {
     {%- for _,f := range q.ResponseFields -%}

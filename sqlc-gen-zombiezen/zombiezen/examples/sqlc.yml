@@ -12,3 +12,5 @@ sql:
     codegen:
       - out: zz
         plugin: zz
+        options:
+          disable_crud: true
