@@ -42,6 +42,12 @@ func Generate(ctx context.Context, req *plugin.GenerateRequest) (*plugin.Generat
 
 	res := &plugin.GenerateResponse{}
 
+	modelFiles, err := generateModels(req, options, cfg.packageName)
+	if err != nil {
+		return nil, fmt.Errorf("generating models: %w", err)
+	}
+	res.Files = append(res.Files, modelFiles...)
+
 	queryFiles, err := generateQueries(req, options, cfg.packageName)
 	if err != nil {
 		return nil, fmt.Errorf("generating queries: %w", err)

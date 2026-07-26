@@ -10,8 +10,6 @@ import (
     {% if t.NeedsToolbelt %}"github.com/delaneyj/toolbelt/db"{% endif %}
 )
 
-
-
 type Create{%s t.SingleName.Pascal %}Stmt struct {
     stmt *sqlite.Stmt
 }
