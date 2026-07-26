@@ -1,4 +1,4 @@
-module github.com/inlineflow/toolbelt
+module github.com/delaneyj/toolbelt
 
 go 1.25.0
 
